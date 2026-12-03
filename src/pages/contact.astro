@@ -108,6 +108,12 @@ import PageLayout from '../layouts/PageLayout.astro';
   checkbox.addEventListener('change', () => {
     submitBtn.disabled = !checkbox.checked;
   });
+
+  // Count the conversion in Umami. The submit event fires only after the browser's validation passes;
+  // the page then leaves for Formspree. Umami may be blocked or absent (local dev), so guard it.
+  document.querySelector('.contact-form')?.addEventListener('submit', () => {
+    (window as any).umami?.track('Contact form submitted');
+  });
 </script>
 
 <style>
