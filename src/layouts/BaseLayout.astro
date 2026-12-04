@@ -100,6 +100,11 @@ const structuredData = {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
     <title>{title} | KSM Technology Partners</title>
+
+    <!-- Umami Cloud analytics: cookieless, no personal data, so no consent banner is needed.
+         data-domains limits tracking to the live site, so local dev and previews are not counted.
+         The same Umami website also covers www.ksmpartners.com/dispatch-call-analytics/. -->
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="55aea80a-8ea6-49b0-b1fd-03751d833b7b" data-domains="www.ksmpartners.com"></script>
   </head>
   <body>
     <slot />
